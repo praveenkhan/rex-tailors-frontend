@@ -1,0 +1,502 @@
+/* ══════════════════════════════════════════════════════════════════
+   REX TAILORS — ABOUT PAGE STYLESHEET
+   Refined, Minimal, Sophisticated Bespoke Tailoring Aesthetic
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. PAGE BASE ────────────────────────────────────────────────── */
+.about-page {
+  font-family: var(--font-sans, 'Inter', -apple-system, sans-serif);
+  color: #1a1208;
+  background-color: #f8f6f2;
+  min-height: 100vh;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Common Typography & Accents ── */
+.about-section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c8973a;
+  margin-bottom: 10px;
+}
+
+.about-gold-line {
+  width: 44px;
+  height: 2px;
+  background-color: #c8973a;
+  margin: 14px 0 22px 0;
+  border-radius: 1px;
+}
+
+.about-gold-line--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── 2. SECTION 1 — ABOUT HERO ───────────────────────────────────── */
+.about-hero {
+  background: linear-gradient(135deg, #0f0a05 0%, #1a1208 100%);
+  padding: 72px 24px 64px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+  border-bottom: 1px solid rgba(200, 151, 58, 0.2);
+}
+
+.about-hero__container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about-hero__label {
+  display: inline-block;
+  background: rgba(200, 151, 58, 0.15);
+  border: 1px solid rgba(200, 151, 58, 0.4);
+  color: #ffd166;
+  padding: 5px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.about-hero__heading {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.01em;
+}
+
+.about-hero__divider {
+  width: 48px;
+  height: 2px;
+  background-color: #c8973a;
+  margin: 18px auto 20px;
+}
+
+.about-hero__sub {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.8;
+  max-width: 580px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* ── 3. SECTION 2 — WHO WE ARE ───────────────────────────────────── */
+.about-story {
+  padding: 80px 0;
+}
+
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-story__media {
+  width: 100%;
+}
+
+.about-story__frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #ede8dc;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  background-color: #ffffff;
+}
+
+.about-story__image {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.about-story__frame:hover .about-story__image {
+  transform: scale(1.02);
+}
+
+.about-story__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-story__heading {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  color: #1a1208;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.about-story__para {
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.85;
+  margin: 0 0 16px 0;
+}
+
+.about-story__para:last-child {
+  margin-bottom: 0;
+}
+
+/* ── 4. SECTION 3 — OUR APPROACH ─────────────────────────────────── */
+.about-approach {
+  padding: 80px 0;
+  background-color: #ffffff;
+  border-top: 1px solid #ede8dc;
+  border-bottom: 1px solid #ede8dc;
+}
+
+.about-approach__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.about-approach__heading {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  color: #1a1208;
+  margin: 0;
+}
+
+.about-approach__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.approach-card {
+  background-color: #fcfbf9;
+  border: 1px solid #ede8dc;
+  border-radius: 12px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  position: relative;
+}
+
+.approach-card:hover {
+  background-color: #ffffff;
+  transform: translateY(-4px);
+  border-color: rgba(200, 151, 58, 0.6);
+  box-shadow: 0 10px 28px rgba(200, 151, 58, 0.12);
+}
+
+.approach-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.approach-card__icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(200, 151, 58, 0.1);
+  border: 1px solid rgba(200, 151, 58, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c8973a;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.approach-card:hover .approach-card__icon-box {
+  background: #c8973a;
+  color: #ffffff;
+}
+
+.approach-card__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.approach-card__num {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(200, 151, 58, 0.45);
+}
+
+.approach-card__title {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1208;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.01em;
+}
+
+.approach-card__desc {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+}
+
+/* ── 5. SECTION 4 — WHY REX TAILORS ──────────────────────────────── */
+.about-why {
+  padding: 80px 0;
+}
+
+.about-why__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-why__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-why__heading {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  color: #1a1208;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.about-why__sub {
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.about-why__list-card {
+  background-color: #ffffff;
+  border: 1px solid #ede8dc;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.about-why__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-why__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f3efe8;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.about-why__item:last-child {
+  border-bottom: none;
+}
+
+.about-why__item:hover {
+  background-color: #faf7f2;
+  padding-left: 28px;
+}
+
+.about-why__check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(200, 151, 58, 0.1);
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.about-why__item:hover .about-why__check {
+  background: rgba(200, 151, 58, 0.2);
+  border-color: #c8973a;
+}
+
+.about-why__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1208;
+}
+
+/* ── 6. SECTION 5 — CONTACT CTA ──────────────────────────────────── */
+.about-cta {
+  background: linear-gradient(135deg, #c8973a 0%, #e8a020 100%);
+  padding: 64px 24px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+}
+
+.about-cta__container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.about-cta__tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+.about-cta__heading {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.about-cta .about-gold-line {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.about-cta__text {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.75;
+  margin: 0 auto 32px;
+  max-width: 520px;
+}
+
+.about-cta__actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.about-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-cta__btn--call {
+  background-color: #ffffff;
+  color: #1a1208;
+  border: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.about-cta__btn--call:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.about-cta__btn--whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.about-cta__btn--whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+}
+
+.about-cta__btn--email {
+  background-color: #1a1208;
+  color: #ffffff;
+  border: 1px solid #1a1208;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.about-cta__btn--email:hover {
+  background-color: #0f0a05;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 7. RESPONSIVE BREAKPOINTS ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .about-approach__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  .about-story__grid,
+  .about-why__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-story__image {
+    height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero {
+    padding: 56px 20px 48px;
+  }
+
+  .about-story,
+  .about-approach,
+  .about-why {
+    padding: 56px 0;
+  }
+
+  .about-approach__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta {
+    padding: 56px 20px;
+  }
+
+  .about-cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .about-cta__btn {
+    width: 100%;
+  }
+}

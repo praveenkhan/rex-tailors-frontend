@@ -1,0 +1,561 @@
+/* ══════════════════════════════════════════════════════════════════
+   REX TAILORS — SERVICES PAGE STYLESHEET
+   Unified Brand Palette | Dark + Gold Elegance | Pure CSS
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. PAGE BASE ────────────────────────────────────────────────── */
+.services-page {
+  font-family: var(--font-sans, 'Inter', -apple-system, sans-serif);
+  color: #1a1208;
+  background-color: #f8f6f2;
+  min-height: 100vh;
+}
+
+.services-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.services-gold-line {
+  width: 44px;
+  height: 2px;
+  background-color: #c8973a;
+  margin: 14px 0 22px 0;
+  border-radius: 1px;
+}
+
+.services-gold-line--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── 2. HERO SECTION ─────────────────────────────────────────────── */
+.services-hero {
+  background: linear-gradient(135deg, #0f0a05 0%, #1a1208 100%);
+  padding: 72px 24px 64px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+  border-bottom: 1px solid rgba(200, 151, 58, 0.2);
+}
+
+.services-hero__container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.services-hero__badge {
+  display: inline-block;
+  background: rgba(200, 151, 58, 0.15);
+  border: 1px solid rgba(200, 151, 58, 0.4);
+  color: #ffd166;
+  padding: 5px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.services-hero__title {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.01em;
+}
+
+.services-hero__divider {
+  width: 48px;
+  height: 2px;
+  background-color: #c8973a;
+  margin: 18px auto 20px;
+}
+
+.services-hero__sub {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.8;
+  max-width: 580px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* ── 3. STICKY CATEGORY TABS ─────────────────────────────────────── */
+.services-tab-wrapper {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ede8dc;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.services-tab-bar {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.services-tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.services-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #f6f3ec;
+  color: #4a4036;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.services-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #8c7853;
+  transition: color 0.2s ease;
+}
+
+.cat-tab-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.services-tab-btn:hover {
+  background-color: #ede7da;
+  color: #1a1208;
+}
+
+.services-tab-btn--active {
+  background-color: #1a1208;
+  color: #ffffff;
+  border-color: #c8973a;
+  box-shadow: 0 4px 16px rgba(15, 10, 5, 0.18);
+}
+
+.services-tab-btn--active .services-tab-icon {
+  color: #ffd166;
+}
+
+.services-tab-btn--active:hover {
+  background-color: #1a1208;
+  color: #ffffff;
+}
+
+/* ── 4. CATEGORY SPOTLIGHT BANNER ────────────────────────────────── */
+.services-content {
+  padding: 12px 0 60px;
+}
+
+.services-cat-banner {
+  background: linear-gradient(135deg, #1a1208 0%, #291e12 100%);
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  border-radius: 14px;
+  padding: 32px 36px;
+  margin: 36px 0 32px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.services-cat-banner__left {
+  display: flex;
+  flex-direction: column;
+}
+
+.services-cat-banner__tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd166;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.services-cat-banner__title {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #ffffff;
+}
+
+.services-cat-banner__desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 580px;
+}
+
+.services-cat-banner__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c8973a;
+  background: rgba(200, 151, 58, 0.15);
+  border: 1px solid rgba(200, 151, 58, 0.4);
+  padding: 8px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── 5. SERVICES GRID & CARDS ─────────────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.service-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #ede8dc;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(200, 151, 58, 0.14);
+  border-color: rgba(200, 151, 58, 0.5);
+}
+
+.service-card__banner {
+  height: 80px;
+  background: linear-gradient(135deg, #0f0a05 0%, #1a1208 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 2px solid #c8973a;
+}
+
+.service-card__icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(200, 151, 58, 0.15);
+  border: 1px solid rgba(200, 151, 58, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd166;
+}
+
+.service-card__icon-box svg {
+  width: 20px;
+  height: 20px;
+}
+
+.service-card__category-indicator {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(200, 151, 58, 0.7);
+}
+
+.service-card__body {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.service-card__title {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1208;
+  margin: 0;
+}
+
+.service-card__desc {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+}
+
+.service-card__tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.service-card__tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #c8973a;
+  color: #c8973a;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: rgba(200, 151, 58, 0.05);
+}
+
+.service-card__price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #faf7f2;
+  border: 1px solid #f0eae0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+
+.service-card__price-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.service-card__price {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1a1208;
+}
+
+.service-card__wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: auto;
+}
+
+.service-card__wa-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+/* ── 6. PRICING DISCLAIMER NOTE ──────────────────────────────────── */
+.services-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background-color: #ffffff;
+  border: 1px solid #ede8dc;
+  border-left: 4px solid #c8973a;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0 48px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.services-note__icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(200, 151, 58, 0.12);
+  color: #c8973a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.services-note__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.services-note__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1208;
+  margin: 0 0 4px 0;
+}
+
+.services-note__text {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── 7. BOTTOM CONTACT CTA ───────────────────────────────────────── */
+.services-cta {
+  background: linear-gradient(135deg, #c8973a 0%, #e8a020 100%);
+  padding: 64px 24px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+}
+
+.services-cta__container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.services-cta__tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+.services-cta__title {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.services-cta .services-gold-line {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.services-cta__sub {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.75;
+  margin: 0 auto 32px;
+  max-width: 520px;
+}
+
+.services-cta__buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.services-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.services-cta__btn--call {
+  background-color: #ffffff;
+  color: #1a1208;
+  border: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.services-cta__btn--call:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.services-cta__btn--whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.services-cta__btn--whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+}
+
+.services-cta__btn--email {
+  background-color: #1a1208;
+  color: #ffffff;
+  border: 1px solid #1a1208;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.services-cta__btn--email:hover {
+  background-color: #0f0a05;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 8. RESPONSIVE BREAKPOINTS ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .services-cat-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 24px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .services-hero {
+    padding: 56px 20px 48px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-note {
+    flex-direction: column;
+    padding: 18px 20px;
+  }
+
+  .services-cta {
+    padding: 56px 20px;
+  }
+
+  .services-cta__buttons {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .services-cta__btn {
+    width: 100%;
+  }
+}
