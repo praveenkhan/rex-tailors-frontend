@@ -1,8 +1,9 @@
 /* ── Newsletter Section ───────────────────────────── */
 .newsletter-section {
-  background: linear-gradient(135deg, #11111b 0%, #161c2e 50%, #0d1322 100%);
+  background: linear-gradient(135deg, #12100e 0%, #1c1813 55%, #12100e 100%);
+  border-top: 1px solid rgba(201, 168, 76, 0.16);
   border-bottom: 1px solid rgba(201, 168, 76, 0.2);
-  padding: 48px 24px;
+  padding: 56px 24px;
   width: 100%;
   position: relative;
   overflow: hidden;
@@ -43,12 +44,12 @@
 }
 
 .newsletter-heading {
-  font-family: 'Playfair Display', serif, Georgia;
+  font-family: var(--font-serif);
   font-size: clamp(24px, 3.5vw, 32px);
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
   margin: 0 0 10px 0;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.01em;
 }
 
 .newsletter-subtext {
@@ -75,15 +76,16 @@
 
 .newsletter-input {
   width: 100%;
-  padding: 14px 18px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.07);
+  padding: 13px 18px;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
-  font-size: 15px;
+  font-size: 16px;
+  min-height: 48px;
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition: border-color var(--transition), background var(--transition);
   font-family: inherit;
 }
 
@@ -97,22 +99,24 @@
 }
 
 .newsletter-btn {
-  padding: 14px 28px;
-  border-radius: 10px;
-  background: #C9A84C;
-  color: #0a0a0a;
-  font-weight: 700;
-  font-size: 15px;
+  padding: 13px 28px;
+  min-height: 48px;
+  border-radius: var(--radius);
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 13.5px;
+  text-transform: uppercase;
   border: none;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
-  letter-spacing: 0.5px;
+  transition: background var(--transition), transform var(--transition), opacity var(--transition);
+  letter-spacing: 1px;
   white-space: nowrap;
   font-family: inherit;
 }
 
 .newsletter-btn:hover:not(:disabled) {
-  background: #deb958;
+  background: var(--gold-light);
   transform: translateY(-1px);
 }
 

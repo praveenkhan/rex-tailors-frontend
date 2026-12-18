@@ -8,10 +8,11 @@ const styles = {
     minHeight: "100vh",
     display: "flex",
     flexDirection: "column",
-    background: "#f0ede8",
+    background: "#f4f1ea",
+    paddingTop: "72px",
   },
   heroBar: {
-    background: "#1a1a2e",
+    background: "#12100e",
     color: "#e2c97e",
     textAlign: "center",
     padding: "14px",
@@ -24,22 +25,37 @@ const styles = {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
     maxWidth: "1100px",
-    margin: "48px auto",
+    margin: "56px auto",
     width: "calc(100% - 48px)",
-    borderRadius: "20px",
+    borderRadius: "16px",
     overflow: "hidden",
-    boxShadow: "0 20px 60px rgba(0,0,0,0.15)",
+    border: "1px solid #e6dfd1",
+    boxShadow: "0 18px 48px rgba(18, 16, 14, 0.1)",
   },
 };
 
 // Responsive media-query via a style tag injected once
 const responsiveCSS = `
-  @media (max-width: 768px) {
+  @media (max-width: 860px) {
     .contact-wrapper {
       grid-template-columns: 1fr !important;
+      margin: 24px auto !important;
+      width: calc(100% - 32px) !important;
+      border-radius: 16px !important;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .contact-wrapper {
       margin: 0 !important;
       width: 100% !important;
       border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .contact-info-box,
+    .contact-form-box {
+      padding: 28px 20px !important;
     }
   }
 `;

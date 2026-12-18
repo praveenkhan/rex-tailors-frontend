@@ -24,8 +24,10 @@ export default function Navbar() {
   // Close mobile menu on route change
   useEffect(() => { setMenuOpen(false); }, [location]);
 
+  const needsSolidBg = location.pathname === '/contact';
+
   return (
-    <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
+    <header className={`navbar${scrolled || menuOpen || needsSolidBg ? ' navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
 
         {/* Logo */}
@@ -52,6 +54,7 @@ export default function Navbar() {
           className={`navbar__hamburger${menuOpen ? ' open' : ''}`}
           onClick={() => setMenuOpen(v => !v)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           <span /><span /><span />
         </button>

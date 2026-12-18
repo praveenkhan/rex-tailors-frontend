@@ -1,8 +1,6 @@
 import React, { useState } from "react";
+import { API_BASE_URL, EMAIL_REGEX, FIELD_LIMITS } from "../config/api";
 import "./Newsletter.css";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
@@ -11,6 +9,7 @@ export default function Newsletter() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     const trimmedEmail = email.trim();
 
@@ -23,11 +22,18 @@ export default function Newsletter() {
       return;
     }
 
-    const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
-    if (!emailRegex.test(trimmedEmail)) {
+    if (trimmedEmail.length > FIELD_LIMITS.EMAIL_MAX || !EMAIL_REGEX.test(trimmedEmail)) {
       setFeedback({
         type: "error",
         message: "Please provide a valid email address.",
+      });
+      return;
+    }
+
+    if (!API_BASE_URL) {
+      setFeedback({
+        type: "error",
+        message: "Subscription service is temporarily unavailable. Please try again later.",
       });
       return;
     }
@@ -90,6 +96,7 @@ export default function Newsletter() {
               id="newsletter-email"
               type="email"
               name="email"
+              maxLength={FIELD_LIMITS.EMAIL_MAX}
               className="newsletter-input"
               placeholder="Enter your email address"
               value={email}

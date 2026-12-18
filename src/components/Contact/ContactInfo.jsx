@@ -14,48 +14,51 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     height: "100%",
-    padding: "40px 32px",
+    padding: "44px 36px",
     background:
-      "linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%)",
+      "linear-gradient(145deg, #13110e 0%, #1d1914 60%, #262018 100%)",
     color: "#fff",
     justifyContent: "center",
-    gap: "28px",
+    gap: "24px",
   },
 
   badge: {
     display: "inline-block",
-    background: "rgba(255,255,255,0.12)",
+    background: "rgba(201, 168, 76, 0.14)",
+    border: "1px solid rgba(201, 168, 76, 0.35)",
     color: "#e2c97e",
-    padding: "6px 16px",
-    borderRadius: "20px",
-    fontSize: "13px",
+    padding: "5px 16px",
+    borderRadius: "999px",
+    fontSize: "11.5px",
     fontWeight: 600,
-    letterSpacing: "1px",
+    letterSpacing: "1.5px",
     textTransform: "uppercase",
     width: "fit-content",
   },
 
   heading: {
-    fontSize: "clamp(28px, 4vw, 40px)",
-    fontWeight: 800,
-    lineHeight: 1.2,
+    fontFamily: "var(--font-serif)",
+    fontSize: "clamp(28px, 3.8vw, 38px)",
+    fontWeight: 600,
+    lineHeight: 1.18,
+    letterSpacing: "-0.015em",
     margin: 0,
     color: "#ffffff",
   },
 
   description: {
     fontSize: "15px",
-    lineHeight: 1.7,
-    color: "rgba(255,255,255,0.75)",
+    lineHeight: 1.75,
+    color: "rgba(255,255,255,0.74)",
     margin: 0,
-    maxWidth: "380px",
+    maxWidth: "390px",
   },
 
   divider: {
-    width: "60px",
-    height: "3px",
-    background: "#e2c97e",
-    borderRadius: "2px",
+    width: "48px",
+    height: "2px",
+    background: "#C9A84C",
+    borderRadius: "1px",
   },
 
   infoList: {
@@ -70,13 +73,15 @@ const styles = {
     gap: "14px",
     fontSize: "15px",
     color: "rgba(255,255,255,0.88)",
+    minWidth: 0,
   },
 
   icon: {
-    fontSize: "20px",
-    width: "36px",
-    height: "36px",
-    background: "rgba(255,255,255,0.1)",
+    fontSize: "18px",
+    width: "38px",
+    height: "38px",
+    background: "rgba(201, 168, 76, 0.12)",
+    border: "1px solid rgba(201, 168, 76, 0.25)",
     borderRadius: "50%",
     display: "flex",
     alignItems: "center",
@@ -88,6 +93,15 @@ const styles = {
     color: "#e2c97e",
     textDecoration: "none",
     fontWeight: 600,
+    minWidth: 0,
+    overflowWrap: "anywhere",
+    wordBreak: "break-word",
+  },
+
+  infoText: {
+    minWidth: 0,
+    overflowWrap: "anywhere",
+    wordBreak: "break-word",
   },
 
   buttonsRow: {
@@ -98,32 +112,35 @@ const styles = {
 
   btn: {
     padding: "12px 22px",
-    borderRadius: "10px",
-    fontWeight: 700,
-    fontSize: "14px",
+    minHeight: "44px",
+    borderRadius: "8px",
+    fontWeight: 600,
+    fontSize: "13.5px",
+    letterSpacing: "0.03em",
     cursor: "pointer",
     border: "none",
-    transition: "transform 0.15s ease, opacity 0.15s ease",
+    transition: "transform 0.2s ease, opacity 0.2s ease",
     textDecoration: "none",
     display: "inline-flex",
     alignItems: "center",
+    justifyContent: "center",
     gap: "8px",
   },
 
   callBtn: {
-    background: "#e2c97e",
-    color: "#1a1a2e",
+    background: "#C9A84C",
+    color: "#12100e",
   },
 
   whatsappBtn: {
-    background: "#25D366",
+    background: "linear-gradient(135deg, #167A52, #116241)",
     color: "#fff",
   },
 
   emailBtn: {
-    background: "rgba(255,255,255,0.12)",
+    background: "rgba(255,255,255,0.08)",
     color: "#fff",
-    border: "1px solid rgba(255,255,255,0.25)",
+    border: "1px solid rgba(255,255,255,0.24)",
   },
 };
 
@@ -139,7 +156,7 @@ function ContactInfo() {
   };
 
   return (
-    <div style={styles.container}>
+    <div className="contact-info-box" style={styles.container}>
       <span style={styles.badge}>✂️ Tailor Shop</span>
 
       <h2 style={styles.heading}>
@@ -180,7 +197,7 @@ function ContactInfo() {
         <div style={styles.infoItem}>
           <div style={styles.icon}>📍</div>
 
-          <span>{LOCATION}</span>
+          <span style={styles.infoText}>{LOCATION}</span>
         </div>
       </div>
 

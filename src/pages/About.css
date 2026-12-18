@@ -5,9 +5,9 @@
 
 /* ── 1. PAGE BASE ────────────────────────────────────────────────── */
 .about-page {
-  font-family: var(--font-sans, 'Inter', -apple-system, sans-serif);
-  color: #1a1208;
-  background-color: #f8f6f2;
+  font-family: var(--font-sans);
+  color: var(--dark);
+  background-color: var(--off-white);
   min-height: 100vh;
 }
 
@@ -43,12 +43,12 @@
 
 /* ── 2. SECTION 1 — ABOUT HERO ───────────────────────────────────── */
 .about-hero {
-  background: linear-gradient(135deg, #0f0a05 0%, #1a1208 100%);
-  padding: 72px 24px 64px;
+  background: linear-gradient(135deg, #0d0c0a 0%, #191612 100%);
+  padding: 120px 24px 72px;
   text-align: center;
-  color: #ffffff;
+  color: var(--white);
   position: relative;
-  border-bottom: 1px solid rgba(200, 151, 58, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
 }
 
 .about-hero__container {
@@ -58,32 +58,32 @@
 
 .about-hero__label {
   display: inline-block;
-  background: rgba(200, 151, 58, 0.15);
-  border: 1px solid rgba(200, 151, 58, 0.4);
-  color: #ffd166;
+  background: rgba(201, 168, 76, 0.14);
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  color: var(--gold-light);
   padding: 5px 18px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 20px;
 }
 
 .about-hero__heading {
-  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--white);
   margin: 0 0 16px 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .about-hero__divider {
   width: 48px;
   height: 2px;
-  background-color: #c8973a;
+  background-color: var(--gold);
   margin: 18px auto 20px;
 }
 
@@ -139,17 +139,18 @@
 }
 
 .about-story__heading {
-  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
-  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
-  font-weight: 700;
-  color: #1a1208;
-  line-height: 1.25;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
 .about-story__para {
-  font-size: 15px;
-  color: #555555;
+  font-size: 15.5px;
+  color: var(--body-text);
   line-height: 1.85;
   margin: 0 0 16px 0;
 }
@@ -172,10 +173,11 @@
 }
 
 .about-approach__heading {
-  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
-  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
-  font-weight: 700;
-  color: #1a1208;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  color: var(--dark);
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
@@ -186,21 +188,22 @@
 }
 
 .approach-card {
-  background-color: #fcfbf9;
-  border: 1px solid #ede8dc;
-  border-radius: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   padding: 32px 24px;
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
   position: relative;
 }
 
 .approach-card:hover {
-  background-color: #ffffff;
-  transform: translateY(-4px);
-  border-color: rgba(200, 151, 58, 0.6);
-  box-shadow: 0 10px 28px rgba(200, 151, 58, 0.12);
+  background-color: var(--white);
+  transform: translateY(-3px);
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: var(--shadow-hover);
 }
 
 .approach-card__top {
@@ -241,18 +244,18 @@
 }
 
 .approach-card__title {
-  font-family: var(--font-sans, 'Inter', sans-serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: #1a1208;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--dark);
   margin: 0 0 10px 0;
   letter-spacing: -0.01em;
 }
 
 .approach-card__desc {
-  font-size: 14px;
-  color: #666666;
-  line-height: 1.7;
+  font-size: 14.5px;
+  color: var(--body-text);
+  line-height: 1.72;
   margin: 0;
   flex: 1;
 }
@@ -275,26 +278,27 @@
 }
 
 .about-why__heading {
-  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
-  font-size: clamp(1.8rem, 2.8vw, 2.3rem);
-  font-weight: 700;
-  color: #1a1208;
-  line-height: 1.25;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
 .about-why__sub {
-  font-size: 15px;
-  color: #555555;
+  font-size: 15.5px;
+  color: var(--body-text);
   line-height: 1.8;
   margin: 0;
 }
 
 .about-why__list-card {
-  background-color: #ffffff;
-  border: 1px solid #ede8dc;
-  border-radius: 12px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -348,10 +352,11 @@
 
 /* ── 6. SECTION 5 — CONTACT CTA ──────────────────────────────────── */
 .about-cta {
-  background: linear-gradient(135deg, #c8973a 0%, #e8a020 100%);
-  padding: 64px 24px;
+  background: linear-gradient(135deg, #14120f 0%, #211c15 100%);
+  border-top: 1px solid rgba(201, 168, 76, 0.25);
+  padding: 76px 24px;
   text-align: center;
-  color: #ffffff;
+  color: var(--white);
   position: relative;
 }
 
@@ -363,31 +368,31 @@
 .about-cta__tag {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 8px;
+  color: var(--gold);
+  margin-bottom: 10px;
 }
 
 .about-cta__heading {
-  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-  font-weight: 700;
-  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  font-weight: 600;
+  color: var(--white);
   margin: 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  letter-spacing: -0.01em;
 }
 
 .about-cta .about-gold-line {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: var(--gold);
 }
 
 .about-cta__text {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.75;
-  margin: 0 auto 32px;
+  margin: 0 auto 34px;
   max-width: 520px;
 }
 
@@ -403,51 +408,51 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 30px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  border-radius: 8px;
+  padding: 13px 28px;
+  min-height: 46px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
 }
 
 .about-cta__btn--call {
-  background-color: #ffffff;
-  color: #1a1208;
-  border: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  background-color: var(--gold);
+  color: var(--dark);
+  border: 1px solid var(--gold);
 }
 
 .about-cta__btn--call:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 20px rgba(201, 168, 76, 0.22);
 }
 
 .about-cta__btn--whatsapp {
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  color: #ffffff;
-  border: none;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+  color: var(--white);
+  border: 1px solid transparent;
 }
 
 .about-cta__btn--whatsapp:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  box-shadow: 0 8px 20px rgba(22, 122, 82, 0.28);
 }
 
 .about-cta__btn--email {
-  background-color: #1a1208;
-  color: #ffffff;
-  border: 1px solid #1a1208;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  background-color: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.36);
 }
 
 .about-cta__btn--email:hover {
-  background-color: #0f0a05;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 /* ── 7. RESPONSIVE BREAKPOINTS ───────────────────────────────────── */
@@ -471,8 +476,12 @@
 }
 
 @media (max-width: 640px) {
+  .about-container {
+    padding: 0 16px;
+  }
+
   .about-hero {
-    padding: 56px 20px 48px;
+    padding: 108px 16px 48px;
   }
 
   .about-story,
@@ -485,18 +494,30 @@
     grid-template-columns: 1fr;
   }
 
+  .about-why__item {
+    padding: 16px 18px;
+  }
+
   .about-cta {
-    padding: 56px 20px;
+    padding: 56px 16px;
   }
 
   .about-cta__actions {
     flex-direction: column;
     align-items: stretch;
-    max-width: 280px;
+    max-width: 300px;
+    width: 100%;
     margin: 0 auto;
   }
 
   .about-cta__btn {
     width: 100%;
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-story__image {
+    height: 250px;
   }
 }

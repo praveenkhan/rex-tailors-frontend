@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./Gallery.css";
 
 import blouseImg    from "../assets/gallery_blouse.png";
 import suitImg      from "../assets/gallery_mens_suit.png";
@@ -22,7 +23,7 @@ const photos = [
     desc: "3-piece custom formal suit — perfect chest, shoulder & length fit.",
     category: "mens",
     tag: "Men's Tailoring",
-    tagColor: "#1e4d8c",
+    tagColor: "#2c4666",
   },
   {
     id: 2,
@@ -31,7 +32,7 @@ const photos = [
     desc: "Formal & casual shirts stitched with precision collar & sleeve finish.",
     category: "mens",
     tag: "Men's Tailoring",
-    tagColor: "#1e4d8c",
+    tagColor: "#2c4666",
   },
   {
     id: 3,
@@ -40,7 +41,7 @@ const photos = [
     desc: "Silk saree blouses with back-neck design, embroidery & custom sleeve styles.",
     category: "womens",
     tag: "Women's Tailoring",
-    tagColor: "#8c1e5c",
+    tagColor: "#6d294a",
   },
   {
     id: 4,
@@ -49,7 +50,7 @@ const photos = [
     desc: "Elegant Anarkali & churidar suits stitched in cotton, silk & georgette.",
     category: "womens",
     tag: "Women's Tailoring",
-    tagColor: "#8c1e5c",
+    tagColor: "#6d294a",
   },
   {
     id: 5,
@@ -58,7 +59,7 @@ const photos = [
     desc: "Luxurious bridal lehenga with gold zari embroidery — your dream outfit made real.",
     category: "bridal",
     tag: "Bridal / Designer",
-    tagColor: "#8c4a1e",
+    tagColor: "#7c4b1e",
   },
   {
     id: 6,
@@ -67,7 +68,7 @@ const photos = [
     desc: "Special occasion outfits — party wear, event wear & festive collections.",
     category: "womens",
     tag: "Women's Tailoring",
-    tagColor: "#8c1e5c",
+    tagColor: "#6d294a",
   },
   {
     id: 7,
@@ -76,7 +77,7 @@ const photos = [
     desc: "Size fixing, hem adjustments, zip replacement & seam repairs done with care.",
     category: "alterations",
     tag: "Alterations",
-    tagColor: "#1e6b3a",
+    tagColor: "#26593a",
   },
   {
     id: 8,
@@ -85,7 +86,7 @@ const photos = [
     desc: "Experienced tailors, premium fabrics & a passion for the perfect fit — every time.",
     category: "shop",
     tag: "Our Shop",
-    tagColor: "#5a3e10",
+    tagColor: "#5a421a",
   },
 ];
 
@@ -103,7 +104,7 @@ const filters = [
 ───────────────────────────────────────── */
 export default function Gallery() {
   const [active, setActive]     = useState(ALL);
-  const [lightbox, setLightbox] = useState(null); // photo object or null
+  const [lightbox, setLightbox] = useState(null);
 
   const visible = active === ALL ? photos : photos.filter((p) => p.category === active);
 
@@ -117,7 +118,6 @@ export default function Gallery() {
     );
   };
 
-  // Navigate lightbox prev / next
   const navigate = (dir) => {
     if (!lightbox) return;
     const idx = visible.findIndex((p) => p.id === lightbox.id);
@@ -126,27 +126,24 @@ export default function Gallery() {
   };
 
   return (
-    <div style={s.page}>
+    <div className="gallery-page">
 
       {/* ── HEADER ─────────────────────────────── */}
-      <section style={s.header}>
-        <span style={s.badge}>📸 Our Work</span>
-        <h1 style={s.headerTitle}>Gallery</h1>
-        <p style={s.headerSub}>
+      <section className="gallery-header">
+        <span className="gallery-badge">📸 Our Work</span>
+        <h1 className="gallery-header__title">Gallery</h1>
+        <p className="gallery-header__sub">
           Real outfits, real customers, real results.
           Every stitch is a promise of <em>perfect fit</em>.
         </p>
       </section>
 
       {/* ── FILTER TABS ────────────────────────── */}
-      <div style={s.filterBar}>
+      <div className="gallery-filter-bar">
         {filters.map((f) => (
           <button
             key={f.id}
-            style={{
-              ...s.filterBtn,
-              ...(active === f.id ? s.filterBtnActive : {}),
-            }}
+            className={`gallery-filter-btn${active === f.id ? " gallery-filter-btn--active" : ""}`}
             onClick={() => setActive(f.id)}
           >
             <span>{f.icon}</span> {f.label}
@@ -155,29 +152,29 @@ export default function Gallery() {
       </div>
 
       {/* ── COUNT ──────────────────────────────── */}
-      <p style={s.count}>
+      <p className="gallery-count">
         Showing <strong>{visible.length}</strong> photo{visible.length !== 1 ? "s" : ""}
       </p>
 
       {/* ── MASONRY-STYLE GRID ─────────────────── */}
-      <div style={s.grid}>
+      <div className="gallery-grid">
         {visible.map((photo) => (
           <div
             key={photo.id}
-            style={s.card}
+            className="gallery-card"
             onClick={() => openLightbox(photo)}
           >
-            <div style={s.imgWrap}>
-              <img src={photo.src} alt={photo.title} style={s.img} />
-              <div style={s.overlay}>
-                <span style={s.overlayIcon}>🔍</span>
-                <span style={s.overlayText}>View Full</span>
+            <div className="gallery-card__img-wrap">
+              <img src={photo.src} alt={photo.title} className="gallery-card__img" />
+              <div className="gallery-card__overlay">
+                <span className="gallery-card__overlay-icon">🔍</span>
+                <span className="gallery-card__overlay-text">View Full</span>
               </div>
             </div>
-            <div style={s.cardBody}>
-              <span style={{ ...s.tag, background: photo.tagColor }}>{photo.tag}</span>
-              <h3 style={s.cardTitle}>{photo.title}</h3>
-              <p style={s.cardDesc}>{photo.desc}</p>
+            <div className="gallery-card__body">
+              <span className="gallery-tag" style={{ background: photo.tagColor }}>{photo.tag}</span>
+              <h3 className="gallery-card__title">{photo.title}</h3>
+              <p className="gallery-card__desc">{photo.desc}</p>
             </div>
           </div>
         ))}
@@ -185,24 +182,21 @@ export default function Gallery() {
 
       {/* ── LIGHTBOX ───────────────────────────── */}
       {lightbox && (
-        <div style={s.lbOverlay} onClick={closeLightbox}>
-          <div style={s.lbBox} onClick={(e) => e.stopPropagation()}>
-            {/* Close */}
-            <button style={s.lbClose} onClick={closeLightbox}>✕</button>
+        <div className="gallery-lb-overlay" onClick={closeLightbox}>
+          <div className="gallery-lb-box" onClick={(e) => e.stopPropagation()}>
+            <button className="gallery-lb-close" aria-label="Close lightbox" onClick={closeLightbox}>✕</button>
 
-            {/* Prev */}
-            <button style={{ ...s.lbNav, left: 0 }} onClick={() => navigate(-1)}>‹</button>
+            <div className="gallery-lb-media">
+              <button className="gallery-lb-nav" style={{ left: 10 }} aria-label="Previous photo" onClick={() => navigate(-1)}>‹</button>
+              <img className="gallery-lb-img" src={lightbox.src} alt={lightbox.title} />
+              <button className="gallery-lb-nav" style={{ right: 10 }} aria-label="Next photo" onClick={() => navigate(1)}>›</button>
+            </div>
 
-            <img src={lightbox.src} alt={lightbox.title} style={s.lbImg} />
-
-            {/* Next */}
-            <button style={{ ...s.lbNav, right: 0 }} onClick={() => navigate(1)}>›</button>
-
-            <div style={s.lbInfo}>
-              <span style={{ ...s.tag, background: lightbox.tagColor }}>{lightbox.tag}</span>
-              <h3 style={s.lbTitle}>{lightbox.title}</h3>
-              <p style={s.lbDesc}>{lightbox.desc}</p>
-              <button style={s.lbWaBtn} onClick={handleWhatsApp}>
+            <div className="gallery-lb-info">
+              <span className="gallery-tag" style={{ background: lightbox.tagColor }}>{lightbox.tag}</span>
+              <h3 className="gallery-lb-title">{lightbox.title}</h3>
+              <p className="gallery-lb-desc">{lightbox.desc}</p>
+              <button className="gallery-lb-wa-btn" onClick={handleWhatsApp}>
                 💬 Enquire on WhatsApp
               </button>
             </div>
@@ -211,18 +205,18 @@ export default function Gallery() {
       )}
 
       {/* ── BOTTOM CTA ─────────────────────────── */}
-      <section style={s.cta}>
-        <div style={s.ctaInner}>
-          <h2 style={s.ctaTitle}>❤️ Love What You See?</h2>
-          <p style={s.ctaSub}>
+      <section className="gallery-cta">
+        <div className="gallery-cta__inner">
+          <h2 className="gallery-cta__title">❤️ Love What You See?</h2>
+          <p className="gallery-cta__sub">
             These are made by our expert tailors — and your outfit can look just as good!
             <br />Send us a photo of your design & we'll get started.
           </p>
-          <div style={s.ctaBtns}>
-            <button style={s.callBtn} onClick={() => (window.location.href = "tel:+919999999999")}>
+          <div className="gallery-cta-btns">
+            <button className="gallery-cta__call-btn" onClick={() => (window.location.href = "tel:+919999999999")}>
               📞 Call Now
             </button>
-            <button style={s.waBtn} onClick={handleWhatsApp}>
+            <button className="gallery-cta__wa-btn" onClick={handleWhatsApp}>
               💬 WhatsApp Your Design
             </button>
           </div>
@@ -231,315 +225,3 @@ export default function Gallery() {
     </div>
   );
 }
-
-/* ─────────────────────────────────────────
-   STYLES
-───────────────────────────────────────── */
-const s = {
-  page: {
-    fontFamily: "'Segoe UI', 'Inter', sans-serif",
-    background: "#f4f0e8",
-    minHeight: "100vh",
-    color: "#1a1208",
-  },
-
-  /* HEADER */
-  header: {
-    background: "linear-gradient(135deg, #0f0a05, #2a1a08)",
-    textAlign: "center",
-    padding: "64px 24px 52px",
-    color: "#fff",
-  },
-  badge: {
-    display: "inline-block",
-    background: "rgba(200,151,58,0.2)",
-    border: "1px solid rgba(200,151,58,0.45)",
-    color: "#ffd166",
-    padding: "5px 18px",
-    borderRadius: "999px",
-    fontSize: "13px",
-    fontWeight: 700,
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    marginBottom: "18px",
-  },
-  headerTitle: {
-    fontSize: "clamp(2rem, 5vw, 3.5rem)",
-    fontWeight: 900,
-    margin: "0 0 16px",
-    letterSpacing: "-0.02em",
-  },
-  headerSub: {
-    fontSize: "16px",
-    color: "rgba(255,255,255,0.75)",
-    maxWidth: "500px",
-    margin: "0 auto",
-    lineHeight: 1.8,
-  },
-
-  /* FILTERS */
-  filterBar: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "10px",
-    justifyContent: "center",
-    padding: "28px 20px 16px",
-    background: "#fff",
-    borderBottom: "1px solid #ece4d0",
-    position: "sticky",
-    top: 0,
-    zIndex: 40,
-    boxShadow: "0 2px 12px rgba(0,0,0,0.07)",
-  },
-  filterBtn: {
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    padding: "9px 18px",
-    fontSize: "13px",
-    fontWeight: 600,
-    background: "#f0ebe0",
-    color: "#5a4a30",
-    border: "1px solid #ddd4be",
-    borderRadius: "999px",
-    cursor: "pointer",
-    transition: "all 0.18s ease",
-    whiteSpace: "nowrap",
-  },
-  filterBtnActive: {
-    background: "linear-gradient(135deg, #c8973a, #e8a020)",
-    color: "#fff",
-    border: "1px solid transparent",
-    boxShadow: "0 4px 14px rgba(200,151,58,0.4)",
-  },
-
-  /* COUNT */
-  count: {
-    textAlign: "center",
-    fontSize: "14px",
-    color: "#888",
-    margin: "20px 0 4px",
-  },
-
-  /* GRID */
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-    gap: "22px",
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "16px 20px 48px",
-  },
-
-  /* CARD */
-  card: {
-    background: "#fff",
-    borderRadius: "16px",
-    overflow: "hidden",
-    boxShadow: "0 4px 20px rgba(0,0,0,0.09)",
-    border: "1px solid #ece6d6",
-    cursor: "pointer",
-    transition: "transform 0.2s, box-shadow 0.2s",
-  },
-  imgWrap: {
-    position: "relative",
-    overflow: "hidden",
-    height: "240px",
-  },
-  img: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    display: "block",
-    transition: "transform 0.4s ease",
-  },
-  overlay: {
-    position: "absolute",
-    inset: 0,
-    background: "rgba(15,10,5,0.55)",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    opacity: 0,
-    transition: "opacity 0.25s ease",
-    gap: "8px",
-  },
-  overlayIcon: {
-    fontSize: "2rem",
-  },
-  overlayText: {
-    color: "#fff",
-    fontWeight: 700,
-    fontSize: "14px",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
-  },
-  cardBody: {
-    padding: "18px 18px 22px",
-  },
-  tag: {
-    display: "inline-block",
-    color: "#fff",
-    fontSize: "11px",
-    fontWeight: 700,
-    padding: "3px 10px",
-    borderRadius: "999px",
-    marginBottom: "8px",
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-  },
-  cardTitle: {
-    fontSize: "16px",
-    fontWeight: 800,
-    margin: "0 0 6px",
-    color: "#1a1208",
-  },
-  cardDesc: {
-    fontSize: "13px",
-    color: "#777",
-    lineHeight: 1.7,
-    margin: 0,
-  },
-
-  /* LIGHTBOX */
-  lbOverlay: {
-    position: "fixed",
-    inset: 0,
-    background: "rgba(5,3,1,0.88)",
-    zIndex: 1000,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "20px",
-    backdropFilter: "blur(6px)",
-  },
-  lbBox: {
-    position: "relative",
-    background: "#fff",
-    borderRadius: "18px",
-    overflow: "hidden",
-    maxWidth: "820px",
-    width: "100%",
-    maxHeight: "90vh",
-    overflowY: "auto",
-    boxShadow: "0 24px 80px rgba(0,0,0,0.6)",
-    display: "flex",
-    flexDirection: "column",
-  },
-  lbClose: {
-    position: "absolute",
-    top: "14px",
-    right: "14px",
-    zIndex: 10,
-    background: "rgba(0,0,0,0.55)",
-    color: "#fff",
-    border: "none",
-    borderRadius: "50%",
-    width: "36px",
-    height: "36px",
-    fontSize: "18px",
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    fontWeight: 700,
-  },
-  lbNav: {
-    position: "absolute",
-    top: "50%",
-    transform: "translateY(-50%)",
-    background: "rgba(0,0,0,0.45)",
-    color: "#fff",
-    border: "none",
-    fontSize: "2.2rem",
-    padding: "8px 14px",
-    cursor: "pointer",
-    zIndex: 10,
-    lineHeight: 1,
-    borderRadius: "4px",
-  },
-  lbImg: {
-    width: "100%",
-    maxHeight: "460px",
-    objectFit: "cover",
-    display: "block",
-  },
-  lbInfo: {
-    padding: "24px 28px 28px",
-  },
-  lbTitle: {
-    fontSize: "1.3rem",
-    fontWeight: 800,
-    margin: "8px 0 8px",
-    color: "#1a1208",
-  },
-  lbDesc: {
-    fontSize: "14px",
-    color: "#666",
-    lineHeight: 1.8,
-    marginBottom: "20px",
-  },
-  lbWaBtn: {
-    padding: "12px 28px",
-    fontSize: "15px",
-    fontWeight: 700,
-    background: "linear-gradient(135deg, #25d366, #128c7e)",
-    color: "#fff",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    boxShadow: "0 4px 16px rgba(37,211,102,0.35)",
-  },
-
-  /* CTA */
-  cta: {
-    background: "linear-gradient(135deg, #1a1208, #2a1a08)",
-    padding: "64px 24px",
-    textAlign: "center",
-    color: "#fff",
-  },
-  ctaInner: {
-    maxWidth: "600px",
-    margin: "0 auto",
-  },
-  ctaTitle: {
-    fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
-    fontWeight: 800,
-    marginBottom: "14px",
-  },
-  ctaSub: {
-    fontSize: "15px",
-    color: "rgba(255,255,255,0.78)",
-    lineHeight: 1.8,
-    marginBottom: "30px",
-  },
-  ctaBtns: {
-    display: "flex",
-    gap: "14px",
-    justifyContent: "center",
-    flexWrap: "wrap",
-  },
-  callBtn: {
-    padding: "14px 30px",
-    fontSize: "15px",
-    fontWeight: 700,
-    background: "#fff",
-    color: "#1a1208",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
-  },
-  waBtn: {
-    padding: "14px 30px",
-    fontSize: "15px",
-    fontWeight: 700,
-    background: "linear-gradient(135deg, #25d366, #128c7e)",
-    color: "#fff",
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    boxShadow: "0 4px 16px rgba(37,211,102,0.35)",
-  },
-};

@@ -1,6 +1,6 @@
 /* ── Footer ─────────────────────────────── */
 .footer {
-  background: #0a0a0a;
+  background: #0c0b09;
   color: #ffffff;
   width: 100%;
 }
@@ -24,10 +24,10 @@
 }
 
 .footer__logo {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   margin-bottom: 14px;
 }
 
@@ -91,6 +91,8 @@
 }
 
 .footer__link {
+  display: inline-block;
+  padding: 4px 0;
   font-size: 14px;
   color: rgba(255,255,255,0.55);
   text-decoration: none;
@@ -112,9 +114,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 4px 0;
   font-size: 14px;
   color: rgba(255,255,255,0.55);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color 0.2s;
 }
 
